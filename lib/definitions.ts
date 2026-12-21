@@ -31,6 +31,7 @@ export type FeedPost = {
     content: string,
     timestamp: string,
     likes: number,
+    tags: Array<string>,
     comments: Array<{
         commentId: string,
         authorId: string,

@@ -3,8 +3,7 @@ import PrelaunchForm from "@/components/prelauch-form";
 
 export default function PrelaunchPage() {
   return (
-    <div className="flex flex-col items-center text-center px-1 md:px-5 min-h-screen bg-app-bg">
-      <Header />
+    <div className="flex flex-col items-center text-center px-1 md:px-5 h-full bg-app-bg overflow-auto inner-scrollbar">
       <h1 className="text-4xl font-bold text-app-secondary mb-4 md:mt-25 mt-35">Welcome to the Prelaunch Page</h1>
       <p className="text-2xl text-app-secondary">We're excited to have you here!</p>
       <p className="text-2xl text-app-secondary">The goal of UnderGroundIndie is to create a community platform for Indie developers across various genres and skill levels.</p>

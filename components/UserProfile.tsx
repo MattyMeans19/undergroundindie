@@ -78,7 +78,7 @@ export default function UserProfile(){
                         <button onClick={() => setTab("Posts")} className={`${tab === "Posts" ? "text-app-accent" : "text-app-secondary"}`}>Posts</button>
                         <button onClick={() => setTab("Projects")} className={`${tab === "Projects" ? "text-app-accent" : "text-app-secondary"}`}>Projects</button>
                     </div>
-                    <div className="flex flex-1 min-h-0 flex-col">
+                    <div className="flex flex-1 min-h-0 flex-col overflow-y-scroll inner-scrollbar">
                         {tab === "About" && (
                             <div className="flex flex-1 flex-col gap-5 p-5">
                                 <div className="flex flex-col gap-2">
@@ -155,12 +155,12 @@ export default function UserProfile(){
                             </div>
                         )}
                         {tab === "Posts" && (
-                            <div className="flex-1 min-h-0 overflow-y-auto inner-scrollbar">
+                            <div className="flex-1 min-h-0">
                                 <ProfileFeed />
                             </div>
                         )}
                         {tab === "Projects" && (
-                            <div className="flex-1 min-h-0 overflow-y-auto inner-scrollbar p-5">
+                            <div className="flex-1 min-h-0 p-5">
                                 <ProfileProjects projects={projects}/>
                             </div>
                         )}

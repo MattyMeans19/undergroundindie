@@ -29,7 +29,19 @@ export default function Post({ post }: PostProps){
                         <strong className="basis-1/2 text-app-accent text-2xl text-center content-center">{post.authorId}</strong> 
                         <span className="w-full text-sm text-end">posted {getFormattedRelativeTime(post.timestamp)}</span>
                     </div> 
-                    <p className="md:ml-15 bg-app-primary/30 p-5 text-2xl rounded-md border-2 border-app-border">{post.content}</p>
+                    <p className="md:ml-15 bg-app-primary/30 p-5 text-2xl rounded-md border-2 border-app-border">
+                        {post.content}
+                        {post.tags.length > 0 && (
+                            <span className="text-app-accent text-lg flex flex-wrap gap-2 mt-2">
+                                {" "}
+                                {post.tags.map((tag) => (
+                                    <p key={tag} className="bg-app-accent text-app-bg px-2 py-1 rounded-md">
+                                        {tag}
+                                    </p>
+                                ))}
+                            </span>
+                        )}
+                    </p>
                     {post.media.map((mediaItem) => (
                         <div key={mediaItem.mediaId}>
                             {mediaItem.type === "video" && (

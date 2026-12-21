@@ -20,7 +20,19 @@ export default function ProfileFeed(){
                         <strong className="text-app-accent text-lg md:text-xl">{post.authorId}</strong>
                         <span className="w-full text-xs text-end">posted {getFormattedRelativeTime(post.timestamp)}</span>
                     </div> 
-                    <p className="md:ml-10 bg-app-secondary/30 p-3 text-base md:text-lg rounded-md border-5 border-app-border">{post.content}</p>
+                    <p className="md:ml-10 bg-app-secondary/30 p-3 text-base md:text-lg rounded-md border-5 border-app-border">
+                    {post.content}
+                    {post.tags.length > 0 && (
+                        <span className="text-app-accent text-lg flex flex-wrap gap-2 mt-2">
+                            {" "}
+                            {post.tags.map((tag) => (
+                                <p key={tag} className="bg-app-accent text-app-bg px-2 py-1 rounded-md w-fit">
+                                    {tag}
+                                </p>
+                            ))}
+                        </span>
+                    )}
+                    </p>
                     {post.media.map((mediaItem) => (
                         <div key={mediaItem.mediaId}>
                             {mediaItem.type === "video" && (
