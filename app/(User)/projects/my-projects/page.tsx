@@ -1,7 +1,5 @@
 'use client'
-
-import DashboardNav from "@/components/DashboardNav"
-import NavBar from "@/components/NavBar"
+import NavPanel from "@/components/NavPanel"
 import { accountInfo, projects } from "@/lib/test-data/dummy-data"
 import Image from "next/image"
 import { useState } from "react"
@@ -65,13 +63,11 @@ export default function MyProjects(){
     }
 
     return(
-        <div className="grow max-h-full bg-app-bg relative  overflow-y-scroll inner-scrollbar">
-            <NavBar />
-            <DashboardNav />
-            <div className="w-full h-full p-5 md:p-10">
-                <h1 className="text-2xl font-bold text-app-accent/40 text-center underline mb-5 md:text-3xl">
-                    To Find new Projects to join visit the Projects page from the main Navigation
-                </h1>
+        <div className="contentPage">
+            <div className="h-fit md:h-full p-5 col-span-1">
+                <NavPanel /> 
+            </div>
+            <div className="w-full h-full p-5 md:p-10 col-span-3 overflow-y-scroll inner-scrollbar">
                 <div className="mb-5 flex justify-end">
                     <button
                         type="button"

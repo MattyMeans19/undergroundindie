@@ -34,8 +34,8 @@ export default function AccountSettings(){
         cancelEditing()
     }
     return(
-        <div className="h-full w-full flex-1 bg-app-bg flex flex-col">
-                <h1 className="text-3xl font-bold text-app-accent underline text-end  md:text-center">Account Information</h1>
+        <div className="h-fit w-full bg-app-bg flex flex-col">
+                <h1 className="text-3xl font-bold text-app-accent underline text-center">Account Information</h1>
                 <div className="w-full h-full content-center p-5">
                     <div className="border-2 border-app-border rounded-xl bg-app-primary/30 min-h-full p-5 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 content-start">
                         {editableFields.map(({ key, label }) => {

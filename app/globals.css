@@ -110,7 +110,7 @@
 }
 
 .navButton{
-  @apply  px-3 py-1 text-sm md:text-lg rounded-md text-app-secondary bg-app-card shadow-sm shadow-app-accent hover:bg-app-accent;
+  @apply  px-3 py-1 text-sm md:text-lg text-start rounded-md text-app-secondary bg-app-card shadow-sm shadow-app-accent hover:bg-app-accent;
 }
 .navSelected{
   @apply px-3 py-1 text-sm md:text-lg rounded-md text-app-accent bg-app-card shadow-sm shadow-app-accent;
@@ -135,4 +135,7 @@
 }
 .profileCard{
   @apply bg-app-primary/30 border-app-border border-5 rounded-lg md:text-3xl w-full gap-10 py-10 px-15 items-center flex flex-row flex-nowrap;
+}
+.contentPage{
+  @apply grow md:p-5 bg-app-bg md:grid grid-cols-4 overflow-hidden flex flex-col md:gap-10;
 }

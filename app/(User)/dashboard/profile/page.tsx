@@ -1,14 +1,14 @@
 'use client'
-import DashboardNav from "@/components/DashboardNav"
-import NavBar from "@/components/NavBar"
+import NavPanel from "@/components/NavPanel"
 import UserProfile from "@/components/UserProfile"
 
 export default function Profile(){
     return(
-        <div className="min-h-0 min-w-0 flex-1 bg-app-bg flex flex-col overflow-hidden">
-            <NavBar />
-            <div className="min-h-0 min-w-0 flex flex-1 flex-col p-5">
-                <DashboardNav />
+        <div className="contentPage flex min-h-0 flex-col md:grid">
+            <div className="h-fit md:h-full p-5 col-span-1">
+                <NavPanel /> 
+            </div>
+            <div className="min-h-0 min-w-0 w-full flex-1 p-5 col-span-3 overflow-y-auto inner-scrollbar md:h-full">
                 <UserProfile />
             </div>
         </div>

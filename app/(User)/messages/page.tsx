@@ -1,6 +1,7 @@
 'use client'
 
 import NavBar from "@/components/NavBar"
+import NavPanel from "@/components/NavPanel"
 import { messages } from "@/lib/test-data/dummy-data"
 import { useState } from "react"
 
@@ -109,9 +110,11 @@ export default function Messages(){
     }
 
     return(
-        <div className="bg-app-bg flex h-full w-full flex-col gap-5 lg:p-3">
-            <NavBar />
-            <main className="flex min-h-0 w-full grow flex-col gap-5 p-5 md:p-10">
+        <div className="contentPage">
+            <div className="h-fit md:h-full p-5 col-span-1">
+                <NavPanel /> 
+            </div>
+            <main className="flex h-full w-full grow flex-col gap-5 p-5 md:p-10 col-span-3 overflow-y-scroll inner-scrollbar">
                 <h1 className="text-center text-3xl font-bold text-app-accent underline">Messages</h1>
                 <nav aria-label="Message folders" className={`${selectedMessage ? "hidden md:flex" : "flex"} flex-wrap justify-center gap-3 rounded-lg border-2 border-app-border bg-app-card/95 p-4 shadow-md shadow-app-accent/30 md:gap-6`}>
                     {folders.map((folder) => (
@@ -127,16 +130,16 @@ export default function Messages(){
                             }`}
                         >
                             {folder.label}
-                            <span className="ml-2 text-sm">
+                            <span className="ml-2 text-">
                                 ({messageList.filter((message) => isInFolder(message, folder.id)).length})
                             </span>
                         </button>
                     ))}
                 </nav>
-                <div className="grid min-h-0 grow grid-cols-1 gap-4 lg:grid-cols-[minmax(16rem,0.38fr)_minmax(0,1fr)]">
+                <div className="grid h-full grow grid-cols-1 gap-4 lg:grid-cols-[minmax(16rem,0.38fr)_minmax(0,1fr)]">
                     <section
                         aria-label={`${activeFolder} messages`}
-                        className={`${selectedMessage ? "hidden md:block" : "block"} max-h-72 min-h-0 overflow-y-auto rounded-lg border-2 border-app-border bg-app-card/95 p-3 shadow-md shadow-app-accent/30 inner-scrollbar lg:max-h-none`}
+                        className={`${selectedMessage ? "hidden md:block" : "block"}  h-full overflow-y-auto rounded-lg border-2 border-app-border bg-app-card/95 p-3 shadow-md shadow-app-accent/30 inner-scrollbar lg:max-h-none`}
                     >
                         {visibleMessages.length > 0 ? (
                             <ul className="flex flex-col gap-2">

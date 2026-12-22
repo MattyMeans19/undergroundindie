@@ -18,12 +18,12 @@ export default function Feed(){
                 type="button"
                 onClick={() => setShowCreatePost(true)}
                 aria-haspopup="dialog"
-                className="fixed bottom-5 right-5 z-20 rounded-md bg-app-accent px-4 py-2 font-semibold text-app-bg text-2xl shadow-lg shadow-black/40 transition-colors hover:bg-app-accent-hover focus:outline-none focus:ring-2 focus:ring-app-accent"
+                className="w-fit self-center z-20 rounded-md bg-app-accent px-4 py-2 font-semibold text-app-bg text-2xl shadow-lg shadow-black/40 transition-colors hover:bg-app-accent-hover focus:outline-none focus:ring-2 focus:ring-app-accent"
             >
                 Create Post
             </button>
             {feedPosts.map((post) => (
-                <article key={post.postId} className="bg-app-card text-app-secondary p-3 md:p-4 rounded-lg border-5 border-app-border relative flex flex-col gap-3 md:gap-4 shadow-md shadow-app-accent">
+                <article key={post.postId} className="md:mt-15 bg-app-card text-app-secondary p-3 md:p-4 rounded-lg border-5 border-app-border relative flex flex-col gap-3 md:gap-4 shadow-md shadow-app-accent">
                     
                     <div className="flex flex-wrap items-center gap-2 bg-app-primary/30 border-2 border-app-border p-2 rounded-md w-fit">
                         <Image src={post.authorPic} width={500} height={500} alt="Author profile picture" className="rounded-full size-14 md:size-16" />

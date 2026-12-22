@@ -40,12 +40,12 @@ export default function SignUp(){
     }
 
     return(
-        <div className="bg-app-bg h-full grow flex flex-col relative overflow-y-scroll inner-scrollbar">
+        <div className="bg-app-bg h-full grow flex flex-col relative overflow-y-scroll inner-scrollbar xlg:overflow-clip">
             <form className="grow bg-app-card p-10 m-5 md:m-20 lg:m-50 flex flex-col gap-10 lg:p-25 rounded-xl"
                 onSubmit={(e) => createAccount(e)}>
                 <h1 className="text-4xl text-app-primary text-center mb-25">Create Your Account</h1>
-                <input type="email" name="email" className="formInput" required placeholder="Email Address" onChange={(e) => setUserData({...userData, email: e.target.value})}></input>
-                <input type="password" name="password" className="formInput" required placeholder="Password" onChange={(e) => setUserData({...userData, password: e.target.value})}></input>
+                <input type="email" name="email" className="formInput max-w-fit" required placeholder="Email Address" onChange={(e) => setUserData({...userData, email: e.target.value})}></input>
+                <input type="password" name="password" className="formInput max-w-fit" required placeholder="Password" onChange={(e) => setUserData({...userData, password: e.target.value})}></input>
                 
                 <div className="col-span-full flex flex-nowrap justify-center items-center gap-10 p-10">
                     <label htmlFor="userAgreement" className="text-app-primary text-center">

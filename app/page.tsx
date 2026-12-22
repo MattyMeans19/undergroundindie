@@ -6,7 +6,7 @@ export default function Home() {
 
 
   return (
-<div className="h-full w-full bg-app-bg flex flex-col gap-12 relative overflow-y-scroll inner-scrollbar">
+<div className="h-full w-full bg-app-bg flex flex-col gap-12 p-2 relative overflow-y-scroll inner-scrollbar">
   {/* Hero / Pitch Statement */}
   <section className="mt-5 w-full px-6 max-w-6xl mx-auto flex flex-col items-center gap-20 text-center bg-app-card/50 p-8 rounded-xl border border-app-accent/20">
     <h1 className="text-3xl md:text-5xl font-bold text-app-primary leading-tight">
