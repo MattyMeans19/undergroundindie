@@ -11,13 +11,13 @@ type ProjectDraft = Omit<Project, "id" | "ownerId">
 const emptyProjectDraft: ProjectDraft = {
     title: "",
     image: "",
-    role: "",
+    member_role: [{user: accountInfo.userId, role: ""}],
     status: "",
     description: "",
 }
 
 export default function MyProjects(){
-    const [projectList, setProjectList] = useState<Project[]>(projects)
+    const [projectList, setProjectList] = useState<Project[]>(projects.filter((project) => project.member_role.some((member) => member.user === accountInfo.userId)))
     const [isAddProjectOpen, setIsAddProjectOpen] = useState(false)
     const [editingProject, setEditingProject] = useState<Project | null>(null)
     const [projectDraft, setProjectDraft] = useState<ProjectDraft>(emptyProjectDraft)
@@ -35,7 +35,7 @@ export default function MyProjects(){
         setFormError("")
     }
 
-    function updateProjectDraft(field: keyof ProjectDraft, value: string) {
+    function updateProjectDraft(field: keyof ProjectDraft, value: string | Array<{ user: string, role: string }>) {
         setProjectDraft((currentDraft) => ({ ...currentDraft, [field]: value }))
         setFormError("")
     }
@@ -48,12 +48,12 @@ export default function MyProjects(){
             ownerId: accountInfo.userId,
             title: projectDraft.title.trim(),
             image: projectDraft.image.trim(),
-            role: projectDraft.role.trim(),
+            member_role: [{ user: accountInfo.userId, role: projectDraft.member_role[0]?.role || '' }],
             status: projectDraft.status.trim(),
             description: projectDraft.description.trim(),
         }
 
-        if ([newProject.title, newProject.role, newProject.status, newProject.description].some((value) => !value)) {
+        if ([newProject.title, newProject.member_role, newProject.status, newProject.description].some((value) => !value)) {
             setFormError("Please complete every field before saving.")
             return
         }
@@ -100,7 +100,7 @@ export default function MyProjects(){
                             <div className="grid grid-cols-2 gap-4">
                                 <p className="text-app-secondary">
                                     <span className="block text-sm font-bold uppercase tracking-wide text-app-accent">Role</span>
-                                    <span className="text-lg">{project.role}</span>
+                                    <span className="text-lg">{project.member_role[0]?.role || 'Not specified'}</span>
                                 </p>
                                 <p className="text-app-secondary">
                                     <span className="block text-sm font-bold uppercase tracking-wide text-app-accent">Status</span>
@@ -174,8 +174,8 @@ export default function MyProjects(){
                                     Role
                                     <input
                                         required
-                                        value={projectDraft.role}
-                                        onChange={(event) => updateProjectDraft("role", event.target.value)}
+                                        value={projectDraft.member_role[0]?.role || ''}
+                                        onChange={(event) => updateProjectDraft("member_role", [{ user: accountInfo.userId, role: event.target.value }])}
                                         className="rounded-md border border-app-border bg-app-bg px-3 py-2 text-base text-app-secondary focus:outline-none focus:ring-2 focus:ring-app-accent"
                                     />
                                 </label>
@@ -256,7 +256,7 @@ export default function MyProjects(){
                                 <label className="flex flex-col gap-1 text-sm font-semibold text-app-accent">
                                     Role
                                     <input
-                                        placeholder={editingProject.role}
+                                        placeholder={editingProject.member_role[0]?.role || 'Enter role'}
                                         className="rounded-md border border-app-border bg-app-bg px-3 py-2 text-base text-app-secondary placeholder:text-app-secondary/70 focus:outline-none focus:ring-2 focus:ring-app-accent"
                                     />
                                 </label>

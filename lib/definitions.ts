@@ -58,7 +58,10 @@ export type Project = {
     name: string,
     description: string,
     ownerId: string,
-    members: Array<string>,
+    members_role: Array<{
+        userId: string,
+        role: string
+    }>,
     media: Array<{
         mediaId: string,
         type: "image" | "video" | "audio",
@@ -79,7 +82,6 @@ export type Studio = {
     studioId: string,
     name: string,
     description: string,
-    ownerId: string,
     members: Array<{ userId: string , role: string }>,
     projects: Array<string>,
     openRoles: Array<{

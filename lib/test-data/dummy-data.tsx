@@ -228,19 +228,19 @@ export const projects =
   [
     {
       "id": "project001",
-      "ownerId": "user123",
+      "ownerId": "studio002",
       "title": "Project Zero",
       "image": "/project-pics/PZ.png",
-      "role": "Lead Developer",
+      "member_role": [{ "user": "user123", "role": "Lead Developer" }],
       "status": "In Progress",
       "description": "Work together with your crew to bring a space station back online while fending off waves of alien invaders in this cooperative space shooter."
     },
     {
       "id": "project002",
-      "ownerId": "user123",
+      "ownerId": "studio001",
       "title": "GameZone",
       "image": "/project-pics/GameZone.png",
-      "role": "Lead Developer",
+      "member_role": [{ "user": "user123", "role": "Lead Developer" }],
       "status": "In Progress",
       "description": "A fast-paced multiplayer game where players compete in various challenges and tournaments."
     }
@@ -250,17 +250,21 @@ export const projects =
 export const studios = [
   {
     "id": "studio001",
-    "name": "Jupiter Studios",
+    "name": "Jupiter-Studios",
     "image": "/project-pics/Jupiter_Studios.png",
-    "role": "Founder / Lead Developer",
-    "description": "A collaborative studio for indie game developers to share ideas, resources, and support each other's projects."
+    "members": [{"user": "user123", "role": "Founder / Lead Developer"}, {"user": "user456", "role": "3D Artist"}, {"user": "user789", "role": "Game Designer"}],
+    "description": "A collaborative studio for indie game developers to share ideas, resources, and support each other's projects.",
+    "available_roles": ["3D Artist", "Game Designer", "Sound Engineer", "Marketing Specialist"],
+    "projects": ["project002"]
   },
   { 
     "id": "studio002",
     "name": "UnderGroundIndie",
     "image": "/project-pics/UGI.png",
-    "role": "Founder / Lead Developer",
-    "description": "A platform for indie developers to showcase their games and connect with players."
+    "members": [{"user": "user123", "role": "Founder / Lead Developer"}, {"user": "user456", "role": "3D Artist"}, {"user": "user789", "role": "Game Designer"}],
+    "description": "A platform for indie developers to showcase their games and connect with players.",
+    "available_roles": ["Music Composer", "Level Designer", "Community Manager", "QA Tester"],
+    "projects": ["project001"]
   }
 ]
   
